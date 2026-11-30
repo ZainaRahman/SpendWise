@@ -1,0 +1,26 @@
+[
+  {
+    "id": "food",
+    "name": "Food",
+    "icon": "fork.knife",
+    "colorHex": "#FF8A3D"
+  },
+  {
+    "id": "transport",
+    "name": "Transport",
+    "icon": "car.fill",
+    "colorHex": "#3B82F6"
+  },
+  {
+    "id": "shopping",
+    "name": "Shopping",
+    "icon": "bag.fill",
+    "colorHex": "#EC4899"
+  },
+  {
+    "id": "education",
+    "name": "Education",
+    "icon": "book.fill",
+    "colorHex": "#14B8A6"
+  }
+]
