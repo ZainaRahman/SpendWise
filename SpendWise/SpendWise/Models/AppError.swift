@@ -1,10 +1,3 @@
-//
-//  AppError.swift
-//  SpendWise
-//
-//  Every error the user can see. The services turn Firebase errors into these,
-//  so screens only ever show friendly, readable messages.
-//
 
 import Foundation
 
@@ -23,7 +16,6 @@ enum AppError: LocalizedError, Equatable {
     case notSignedIn
     case unknown(String)
 
-    /// The text shown on screen (LocalizedError uses this for `localizedDescription`).
     var errorDescription: String? {
         switch self {
         case .invalidInput(let message):
@@ -55,11 +47,6 @@ enum AppError: LocalizedError, Equatable {
         }
     }
 
-    /// Maps any error (usually an NSError coming from Firebase) to an AppError.
-    ///
-    /// We compare the raw error codes from Firebase's FIRAuthErrors.h and Firestore's
-    /// error list instead of Firebase's Swift error types, because those types changed
-    /// shape between Firebase 10, 11 and 12. The numbers never changed.
     static func from(_ error: Error) -> AppError {
         if let appError = error as? AppError { return appError }
 
@@ -67,25 +54,25 @@ enum AppError: LocalizedError, Equatable {
         switch nsError.domain {
         case "FIRAuthErrorDomain":
             switch nsError.code {
-            case 17007: return .emailInUse            // email already in use
-            case 17008: return .invalidEmail          // badly formatted email
-            case 17026: return .weakPassword          // weak password
-            case 17004, 17009, 17011:                 // invalid credential, wrong password, user not found
+            case 17007: return .emailInUse          
+            case 17008: return .invalidEmail        
+            case 17026: return .weakPassword          
+            case 17004, 17009, 17011:               
                 return .wrongCredentials
-            case 17010: return .tooManyRequests       // too many requests
-            case 17006: return .emailSignInDisabled   // provider not enabled in the console
-            case 17023: return .firebaseNotSetUp      // invalid API key
-            case 17020: return .network               // network error
+            case 17010: return .tooManyRequests       
+            case 17006: return .emailSignInDisabled   
+            case 17023: return .firebaseNotSetUp      
+            case 17020: return .network               
             case 17005: return .unknown("This account has been disabled.")
             default: break
             }
 
         case "FIRFirestoreErrorDomain":
             switch nsError.code {
-            case 5: return .notFound                  // NOT_FOUND
-            case 7: return .permissionDenied          // PERMISSION_DENIED (security rules)
-            case 14: return .network                  // UNAVAILABLE (offline)
-            case 16: return .notSignedIn              // UNAUTHENTICATED
+            case 5: return .notFound                  
+            case 7: return .permissionDenied          
+            case 14: return .network                  
+            case 16: return .notSignedIn             
             default: break
             }
 

@@ -22,7 +22,6 @@
 		10EFEF083E68B78E69A53A77 /* AuthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAAD85CB8F6C81A0660E50A3 /* AuthViewModel.swift */; };
 		93806C639FA70642C20A50AB /* BudgetViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFBE440772BCC0AD3FF488D8 /* BudgetViewModel.swift */; };
 		BF06D27A26DED2C23A4B2362 /* ExpenseViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36E0639B943568BA5DD881D9 /* ExpenseViewModel.swift */; };
-		371E9C22BA9BC9AFC5290AB4 /* InsightsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1365735A45CB54F9FD579F12 /* InsightsViewModel.swift */; };
 		3D92019D64053465F4ABD13E /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A9113E1C77C6E9340E0DB67 /* LoginView.swift */; };
 		1979FB99CD8ECC556C9476A1 /* SignupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7045E9193A323719BB274D09 /* SignupView.swift */; };
 		7F44B2F326321A45980541EA /* BudgetProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C35CB7253440C1B06D1759 /* BudgetProgressView.swift */; };
@@ -34,10 +33,6 @@
 		EF55B5C10AA0C4CCBD67E2B6 /* EditExpenseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A21540620052F415E6FA9EB3 /* EditExpenseView.swift */; };
 		56E321B6E1BF106D28808BDF /* ExpenseFormFields.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49E00680ADC5685EDDEE279C /* ExpenseFormFields.swift */; };
 		19A86A0A256AC966410CC117 /* ExpenseHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 424547DB850F7AFC77220E9F /* ExpenseHistoryView.swift */; };
-		7BACF34001F0E754F650BE4F /* CategoryBarChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E81D2EF3938C9AD7F8526114 /* CategoryBarChartView.swift */; };
-		84096A712A1B6556249F293C /* DailyBarChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C8021011FAFF92657259752 /* DailyBarChartView.swift */; };
-		5B74A8B5A0D2CCDB2C41197B /* InsightCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA7D28377E353C8C67CB5D88 /* InsightCardView.swift */; };
-		3B113BDAFCE2919B2CCF5908 /* InsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D84BD9FEF90850DC3D9BE6D /* InsightsView.swift */; };
 		55D253D06567243C3F845CDF /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 411662DB520832EA85996E76 /* ProfileView.swift */; };
 		B51B5F5A12498DB5FE214A6F /* AmountInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8427F9FBC9ECD46C25FE31A1 /* AmountInputView.swift */; };
 		AE4EB80F1A0AD76FC31365C4 /* AppLogoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F03B23947D97A5976F3C3DDB /* AppLogoView.swift */; };
@@ -70,7 +65,6 @@
 		FAAD85CB8F6C81A0660E50A3 /* AuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViewModel.swift; sourceTree = "<group>"; };
 		DFBE440772BCC0AD3FF488D8 /* BudgetViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BudgetViewModel.swift; sourceTree = "<group>"; };
 		36E0639B943568BA5DD881D9 /* ExpenseViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseViewModel.swift; sourceTree = "<group>"; };
-		1365735A45CB54F9FD579F12 /* InsightsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsViewModel.swift; sourceTree = "<group>"; };
 		3A9113E1C77C6E9340E0DB67 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
 		7045E9193A323719BB274D09 /* SignupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignupView.swift; sourceTree = "<group>"; };
 		B1C35CB7253440C1B06D1759 /* BudgetProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BudgetProgressView.swift; sourceTree = "<group>"; };
@@ -82,10 +76,6 @@
 		A21540620052F415E6FA9EB3 /* EditExpenseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditExpenseView.swift; sourceTree = "<group>"; };
 		49E00680ADC5685EDDEE279C /* ExpenseFormFields.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseFormFields.swift; sourceTree = "<group>"; };
 		424547DB850F7AFC77220E9F /* ExpenseHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseHistoryView.swift; sourceTree = "<group>"; };
-		E81D2EF3938C9AD7F8526114 /* CategoryBarChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryBarChartView.swift; sourceTree = "<group>"; };
-		9C8021011FAFF92657259752 /* DailyBarChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyBarChartView.swift; sourceTree = "<group>"; };
-		FA7D28377E353C8C67CB5D88 /* InsightCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightCardView.swift; sourceTree = "<group>"; };
-		4D84BD9FEF90850DC3D9BE6D /* InsightsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsView.swift; sourceTree = "<group>"; };
 		411662DB520832EA85996E76 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		8427F9FBC9ECD46C25FE31A1 /* AmountInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmountInputView.swift; sourceTree = "<group>"; };
 		F03B23947D97A5976F3C3DDB /* AppLogoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLogoView.swift; sourceTree = "<group>"; };
@@ -169,7 +159,6 @@
 				FAAD85CB8F6C81A0660E50A3 /* AuthViewModel.swift */,
 				DFBE440772BCC0AD3FF488D8 /* BudgetViewModel.swift */,
 				36E0639B943568BA5DD881D9 /* ExpenseViewModel.swift */,
-				1365735A45CB54F9FD579F12 /* InsightsViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -206,17 +195,6 @@
 			path = Expense;
 			sourceTree = "<group>";
 		};
-		F0DED80CED68F60262A8A1D2 /* Insights */ = {
-			isa = PBXGroup;
-			children = (
-				E81D2EF3938C9AD7F8526114 /* CategoryBarChartView.swift */,
-				9C8021011FAFF92657259752 /* DailyBarChartView.swift */,
-				FA7D28377E353C8C67CB5D88 /* InsightCardView.swift */,
-				4D84BD9FEF90850DC3D9BE6D /* InsightsView.swift */,
-			);
-			path = Insights;
-			sourceTree = "<group>";
-		};
 		23AAE412390C5C11F9412F75 /* Profile */ = {
 			isa = PBXGroup;
 			children = (
@@ -244,7 +222,6 @@
 				26E396E2E582DF2032ED138A /* Auth */,
 				3AB232BD99B33A0D6AD4D1FD /* Home */,
 				30BBFFB362D4504EC4E9CABB /* Expense */,
-				F0DED80CED68F60262A8A1D2 /* Insights */,
 				23AAE412390C5C11F9412F75 /* Profile */,
 				31561C32914D3B3C41273953 /* Components */,
 			);
@@ -377,7 +354,6 @@
 				10EFEF083E68B78E69A53A77 /* AuthViewModel.swift in Sources */,
 				93806C639FA70642C20A50AB /* BudgetViewModel.swift in Sources */,
 				BF06D27A26DED2C23A4B2362 /* ExpenseViewModel.swift in Sources */,
-				371E9C22BA9BC9AFC5290AB4 /* InsightsViewModel.swift in Sources */,
 				3D92019D64053465F4ABD13E /* LoginView.swift in Sources */,
 				1979FB99CD8ECC556C9476A1 /* SignupView.swift in Sources */,
 				7F44B2F326321A45980541EA /* BudgetProgressView.swift in Sources */,
@@ -389,10 +365,6 @@
 				EF55B5C10AA0C4CCBD67E2B6 /* EditExpenseView.swift in Sources */,
 				56E321B6E1BF106D28808BDF /* ExpenseFormFields.swift in Sources */,
 				19A86A0A256AC966410CC117 /* ExpenseHistoryView.swift in Sources */,
-				7BACF34001F0E754F650BE4F /* CategoryBarChartView.swift in Sources */,
-				84096A712A1B6556249F293C /* DailyBarChartView.swift in Sources */,
-				5B74A8B5A0D2CCDB2C41197B /* InsightCardView.swift in Sources */,
-				3B113BDAFCE2919B2CCF5908 /* InsightsView.swift in Sources */,
 				55D253D06567243C3F845CDF /* ProfileView.swift in Sources */,
 				B51B5F5A12498DB5FE214A6F /* AmountInputView.swift in Sources */,
 				AE4EB80F1A0AD76FC31365C4 /* AppLogoView.swift in Sources */,
