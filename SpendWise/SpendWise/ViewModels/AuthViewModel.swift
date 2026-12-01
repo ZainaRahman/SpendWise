@@ -1,15 +1,5 @@
-//
-//  AuthViewModel.swift
-//  SpendWise
-//
-//  Owns the login state of the whole app.
-//  Created once in SpendWiseApp with @StateObject and shared with every screen
-//  through .environmentObject(), so any view can read it with @EnvironmentObject.
-//
-
 import Foundation
 
-/// Per-field messages for the sign-up form. nil = that field is fine.
 struct SignupFormErrors: Equatable {
     var name: String?
     var email: String?
@@ -21,13 +11,10 @@ struct SignupFormErrors: Equatable {
     }
 }
 
-/// @MainActor: every change to a @Published property happens on the main thread,
-/// which SwiftUI requires. ObservableObject + @Published: views redraw when these change.
 @MainActor
 final class AuthViewModel: ObservableObject {
-
     enum SessionState: Equatable {
-        case checking     // app just opened; waiting for Firebase to say who is signed in
+        case checking
         case signedOut
         case signedIn
     }
@@ -37,27 +24,18 @@ final class AuthViewModel: ObservableObject {
     @Published private(set) var profile: UserProfile?
     @Published private(set) var isLoading = false
     @Published var errorMessage: String?
-
     private let service = AuthService()
     private var authStateTask: Task<Void, Never>?
     private var profileTask: Task<Void, Never>?
 
-    // MARK: - Values for the screens
-
-    /// "Hi, Rahim 👋" — falls back to "there" until the profile has loaded.
     var firstName: String {
         guard let profile, !profile.firstName.isEmpty else { return "there" }
         return profile.firstName
     }
 
-    // MARK: - Auth state listener (auto-login)
-
-    /// Starts listening to Firebase's auth state. Called once from RootView's `.task`.
     func startListening() {
         guard authStateTask == nil else { return }
 
-        // Task { } starts async work from synchronous code. It inherits @MainActor,
-        // so the loop body can safely update @Published properties.
         authStateTask = Task { [weak self, service] in
             for await uid in service.authStateChanges() {
                 self?.handleAuthChange(uid: uid)
@@ -80,7 +58,6 @@ final class AuthViewModel: ObservableObject {
         }
     }
 
-    /// Keeps `profile` up to date with users/{uid} in real time.
     private func listenToProfile(uid: String) {
         stopProfileListener()
         profileTask = Task { [weak self, service] in
@@ -89,7 +66,6 @@ final class AuthViewModel: ObservableObject {
                     self?.profile = profile
                 }
             } catch {
-                // A cancelled Task means we stopped on purpose (logout): not an error.
                 if !Task.isCancelled {
                     self?.errorMessage = error.localizedDescription
                 }
@@ -98,11 +74,9 @@ final class AuthViewModel: ObservableObject {
     }
 
     private func stopProfileListener() {
-        profileTask?.cancel()   // ends the stream → its onTermination removes the Firestore listener
+        profileTask?.cancel()
         profileTask = nil
     }
-
-    // MARK: - Actions called by the views
 
     func signIn(email: String, password: String) async {
         let email = email.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -118,8 +92,7 @@ final class AuthViewModel: ObservableObject {
 
         do {
             try await service.signIn(email: email, password: password)
-            // No navigation code needed: the auth listener above switches sessionState
-            // to .signedIn and RootView shows the main app.
+
             Haptics.success()
         } catch {
             errorMessage = error.localizedDescription
@@ -151,8 +124,6 @@ final class AuthViewModel: ObservableObject {
     }
 
     func signOut() {
-        // Stop the profile listener BEFORE signing out, so Firestore never reports
-        // "permission denied" for a user who is no longer signed in.
         stopProfileListener()
         do {
             try service.signOut()
@@ -165,21 +136,17 @@ final class AuthViewModel: ObservableObject {
         if errorMessage != nil { errorMessage = nil }
     }
 
-    // MARK: - Validation (pure functions: no Firebase, easy to unit test)
-
     nonisolated static func isValidEmail(_ email: String) -> Bool {
         let pattern = #"^[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}$"#
         return email.range(of: pattern, options: [.regularExpression, .caseInsensitive]) != nil
     }
 
-    /// Returns a message for the first problem, or nil if the login form is fine.
     nonisolated static func validateLogin(email: String, password: String) -> String? {
         if email.isEmpty || password.isEmpty { return "Please enter your email and password." }
         if !isValidEmail(email) { return "That email address doesn't look right." }
         return nil
     }
 
-    /// Checks every sign-up field: not empty, valid email, password ≥ 6, passwords match.
     nonisolated static func validateSignup(name: String, email: String,
                                            password: String, confirmPassword: String) -> SignupFormErrors {
         var errors = SignupFormErrors()

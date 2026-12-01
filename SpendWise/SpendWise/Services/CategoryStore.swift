@@ -1,14 +1,10 @@
-
 import Foundation
 
 actor CategoryStore {
-
     static let shared = CategoryStore()
-
     private var cachedCategories: [Category]?
 
     private init() {}
-
 
     func loadCategories() throws -> [Category] {
         if let cachedCategories {
@@ -20,7 +16,6 @@ actor CategoryStore {
         }
 
         let data = try Data(contentsOf: url)
-
         let categories = try JSONDecoder().decode([Category].self, from: data)
 
         cachedCategories = categories
